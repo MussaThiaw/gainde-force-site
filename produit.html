@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title id="ptitle">Produit — Gaïndé Force</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<style>
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+/* Zone image principale */
+.detail-img-main{position:sticky;top:calc(var(--nav-h) + 1.5rem);display:flex;flex-direction:column;gap:1rem}
+.main-img-box{aspect-ratio:1;border-radius:var(--r-lg);overflow:hidden;background:var(--bg-3);border:1px solid var(--border-subtle);position:relative;cursor:zoom-in}
+.main-img-box img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.main-img-box:hover img{transform:scale(1.07)}
+.main-img-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:linear-gradient(145deg,var(--bg-3),var(--bg-4))}
+.main-img-placeholder .big-icon{font-size:7rem;opacity:.4}
+.main-img-placeholder .upload-hint{font-family:var(--font-cond);font-size:.78rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--primary);opacity:.7}
+/* Thumbnails */
+.thumbs-row{display:flex;gap:.75rem;flex-wrap:wrap}
+.thumb{width:72px;height:72px;border-radius:var(--r-sm);overflow:hidden;background:var(--bg-3);border:2px solid var(--border-subtle);cursor:pointer;transition:border-color var(--t);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.active,.thumb:hover{border-color:var(--primary)}
+.thumb-ph{font-size:1.6rem;opacity:.4}
+/* Infos produit */
+.detail-info{}
+.detail-breadcrumb{display:flex;align-items:center;gap:.5rem;margin-bottom:1.5rem;font-family:var(--font-cond);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.detail-breadcrumb a{color:var(--text-3);transition:color var(--t)}.detail-breadcrumb a:hover{color:var(--primary)}.detail-breadcrumb span{color:var(--primary)}
+.detail-cat{font-family:var(--font-cond);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--primary);margin-bottom:.6rem}
+.detail-title{font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.05;margin-bottom:1rem}
+.detail-stars{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;color:var(--secondary);font-size:.95rem}
+.price-block{padding:1.4rem;background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:1.5rem}
+.price-old-lbl{font-family:var(--font-cond);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:.2rem}
+.price-old-val{font-family:var(--font-cond);font-size:.95rem;color:var(--text-4);text-decoration:line-through;margin-bottom:.6rem}
+.price-new-lbl{font-family:var(--font-cond);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:.2rem}
+.price-new-val{font-family:var(--font-display);font-size:2.8rem;color:var(--primary);line-height:1}
+.stock-row{display:flex;align-items:center;gap:.5rem;margin-top:.75rem;font-family:var(--font-cond);font-size:.85rem}
+.stock-dot{width:8px;height:8px;border-radius:50%;background:#25d366}
+.qty-wrap{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.qty-box{display:flex;align-items:center;border:1px solid var(--border);border-radius:var(--r-sm);overflow:hidden}
+.qty-box .qb{width:42px;height:42px;background:var(--bg-3);border:none;color:var(--text-1);font-size:1.1rem;cursor:pointer;transition:background var(--t);display:flex;align-items:center;justify-content:center}
+.qty-box .qb:hover{background:rgba(255,107,53,.15);color:var(--primary)}
+.qty-box .qv{min-width:48px;text-align:center;font-family:var(--font-display);font-size:1.2rem;background:var(--bg-2);border-left:1px solid var(--border);border-right:1px solid var(--border);color:var(--text-1);height:42px;display:flex;align-items:center;justify-content:center}
+.detail-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.detail-actions .btn{flex:1;min-width:150px;justify-content:center}
+.detail-feats{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:1.5rem}
+.feat-item{display:flex;align-items:center;gap:.65rem;padding:.65rem .9rem;background:var(--bg-3);border-radius:var(--r-sm);font-family:var(--font-cond);font-size:.82rem;color:var(--text-2)}
+.detail-desc{font-size:.92rem;color:var(--text-3);line-height:1.85;margin-bottom:1.5rem}
+.detail-meta{padding:1.1rem;background:var(--bg-3);border-radius:var(--r-md)}
+.meta-row{display:flex;align-items:center;gap:.65rem;padding:.5rem 0;border-bottom:1px solid rgba(255,107,53,.06);font-family:var(--font-cond);font-size:.82rem}
+.meta-row:last-child{border-bottom:none;padding-bottom:0}
+.meta-lbl{color:var(--text-3);min-width:95px}
+.meta-val{color:var(--text-1);font-weight:600}
+@media(max-width:991px){.detail-grid{grid-template-columns:1fr;gap:2rem}.detail-img-main{position:static}.main-img-box{aspect-ratio:4/3}.detail-feats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-brand">GAÏNDÉ <span>FORCE</span></div><div class="loader-bar"><div class="loader-progress"></div></div></div>
+<nav class="navbar scrolled"><div class="container"><a href="index.html" class="nav-brand"><span class="brand-name">GAÏNDÉ <span>FORCE</span></span><span class="brand-tagline">Fitness Premium · Sénégal</span></a><div class="nav-links"><a href="index.html">Accueil</a><a href="boutique.html" class="active">Boutique</a><a href="conseils.html">Conseils</a><a href="portfolio.html">Galerie</a><a href="apropos.html">À Propos</a><a href="contact.html">Contact</a></div><div class="nav-actions"><div class="cart-icon-wrap"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="cart-count">0</span></div><button class="hamburger"><span></span><span></span><span></span></button></div></div></nav>
+<div id="menu-overlay" class="menu-overlay"></div><div id="mobile-menu" class="mobile-menu"><a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="conseils.html">Conseils</a><a href="portfolio.html">Galerie</a><a href="apropos.html">À Propos</a><a href="contact.html">Contact</a></div>
+<div id="cart-overlay" class="cart-overlay"></div>
+<div id="cart-drawer" class="cart-drawer"><div class="cart-drawer-header"><h3>MON PANIER</h3><button id="cart-close" class="cart-close-btn">✕</button></div><div id="cart-empty" class="cart-empty" style="display:flex"><div class="cart-empty-icon">🛒</div><p style="font-family:var(--font-cond);color:var(--text-3)">Panier vide</p></div><div id="cart-items" class="cart-items"></div><div id="cart-footer" class="cart-drawer-footer" style="display:none"><div class="cart-total-line"><span class="cart-total-label">Total estimé</span><span class="cart-total-amount" id="cart-total-amount">0 FCFA</span></div><button class="btn btn-whatsapp w-100" onclick="GFWhatsApp.orderFromCart()" style="justify-content:center;margin-bottom:.75rem">📱 Commander WhatsApp</button><button class="btn btn-ghost w-100" onclick="GFCart.clear()" style="justify-content:center;font-size:.78rem">Vider le panier</button></div></div>
+
+<section style="padding:calc(var(--nav-h) + 2.5rem) 0 5rem">
+  <div class="container">
+    <div class="detail-grid">
+      <!-- Colonne image -->
+      <div class="detail-img-main reveal-left">
+        <div class="main-img-box" id="main-img-box">
+          <!-- Image principale — gérée par JS -->
+        </div>
+        <div class="thumbs-row" id="thumbs-row">
+          <!-- Thumbnails générées par JS -->
+        </div>
+      </div>
+      <!-- Colonne infos -->
+      <div class="detail-info reveal-right">
+        <div class="detail-breadcrumb"><a href="index.html">Accueil</a> / <a href="boutique.html">Boutique</a> / <span id="d-cat">Produit</span></div>
+        <div class="detail-cat" id="d-cat-lbl">Catégorie</div>
+        <h1 class="detail-title" id="d-name">Chargement...</h1>
+        <div class="detail-stars">★★★★★ <span style="font-family:var(--font-cond);font-size:.85rem;color:var(--text-3)">(48 avis · Très apprécié)</span></div>
+        <div class="price-block">
+          <div class="price-old-lbl">Prix du marché</div>
+          <div class="price-old-val" id="d-old">—</div>
+          <div class="price-new-lbl">Prix Gaïndé Force</div>
+          <div style="display:flex;align-items:baseline;gap:.75rem">
+            <div class="price-new-val" id="d-price">—</div>
+            <span class="badge-sale" id="d-disc">-0%</span>
+          </div>
+          <div class="stock-row" id="d-stock"><span class="stock-dot"></span><span style="font-family:var(--font-cond);font-size:.85rem;color:#25d366">En stock — Livraison rapide</span></div>
+        </div>
+        <p class="detail-desc" id="d-desc">Chargement...</p>
+        <!-- Quantité -->
+        <div class="qty-wrap">
+          <span style="font-family:var(--font-cond);font-size:.82rem;color:var(--text-3);letter-spacing:.1em;text-transform:uppercase">Quantité :</span>
+          <div class="qty-box">
+            <button class="qb" id="qty-m">−</button>
+            <div class="qv" id="qty-v">1</div>
+            <button class="qb" id="qty-p">+</button>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn btn-primary btn-lg" id="btn-cart">🛒 Ajouter au panier</button>
+          <button class="btn btn-whatsapp btn-lg" id="btn-wa">📱 Commander WhatsApp</button>
+        </div>
+        <div class="detail-feats">
+          <div class="feat-item">🚚 Livraison Sénégal</div>
+          <div class="feat-item">✅ Qualité certifiée</div>
+          <div class="feat-item">🔄 Retour 7 jours</div>
+          <div class="feat-item">💬 Support WhatsApp</div>
+        </div>
+        <div class="detail-meta">
+          <div class="meta-row"><span class="meta-lbl">Référence</span><span class="meta-val" id="d-id">—</span></div>
+          <div class="meta-row"><span class="meta-lbl">Catégorie</span><span class="meta-val" id="d-cat2">—</span></div>
+          <div class="meta-row"><span class="meta-lbl">Disponibilité</span><span class="meta-val" style="color:#25d366" id="d-avail">En stock</span></div>
+          <div class="meta-row"><span class="meta-lbl">Livraison</span><span class="meta-val">1–8 jours selon zone</span></div>
+          <div class="meta-row"><span class="meta-lbl">Paiement</span><span class="meta-val">Wave · Orange Money · Espèces</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Produits similaires -->
+    <div style="margin-top:5rem" class="reveal">
+      <div class="section-header"><div class="section-subtitle">Vous aimerez aussi</div><h2 class="section-title">PRODUITS <span>SIMILAIRES</span></h2></div>
+      <div class="product-grid" id="related-grid"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><div class="brand-name">GAÏNDÉ <span>FORCE</span></div><p class="footer-desc">Équipements fitness premium au Sénégal.</p></div><div><div class="footer-col-title">Navigation</div><div class="footer-links"><a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="contact.html">Contact</a></div></div><div><div class="footer-col-title">Produits</div><div class="footer-links"><a href="boutique.html?cat=halteres">Haltères</a><a href="boutique.html?cat=barres">Barres</a><a href="boutique.html?cat=accessoires">Accessoires</a><a href="boutique.html?cat=packs">Packs</a></div></div><div><div class="footer-col-title">Contact</div><div class="footer-contact-item">📱 +221 XX XXX XX XX</div><div class="footer-contact-item">📍 Dakar, Sénégal</div><button class="btn btn-whatsapp w-100" style="margin-top:1rem;justify-content:center" onclick="window.open('https://wa.me/221XXXXXXXXX','_blank')">📱 WhatsApp</button></div></div><div class="footer-bottom"><p class="footer-copyright">© 2024 Gaïndé Force.</p><p class="footer-copyright" style="color:var(--primary)">🦁 Forged in Dakar</p></div></div></footer>
+<a href="https://wa.me/221XXXXXXXXX" target="_blank" class="fab-whatsapp"><svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.049.536 3.965 1.475 5.634L0 24l6.583-1.455A11.927 11.927 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.848 0-3.583-.502-5.073-1.382l-.361-.215-3.763.83.862-3.659-.236-.374A9.808 9.808 0 012.182 12C2.182 6.477 6.477 2.182 12 2.182S21.818 6.477 21.818 12 17.523 21.818 12 21.818z"/></svg></a>
+
+<script src="assets/js/products.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/whatsapp.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function(){
+  const id=new URLSearchParams(window.location.search).get('id')||'HLT-002';
+  const p=getProductById(id);
+  if(!p){document.getElementById('d-name').textContent='Produit introuvable';return;}
+  document.title=p.name+' — Gaïndé Force';
+  document.getElementById('d-name').textContent=p.name;
+  document.getElementById('d-cat').textContent=getCatLabel(p.cat);
+  document.getElementById('d-cat-lbl').textContent=getCatLabel(p.cat);
+  document.getElementById('d-cat2').textContent=getCatLabel(p.cat);
+  document.getElementById('d-id').textContent=p.id;
+  document.getElementById('d-old').textContent='Ancien prix : '+formatPrice(p.oldPrice);
+  document.getElementById('d-price').textContent=formatPrice(p.price);
+  document.getElementById('d-disc').textContent='-'+p.discount+'%';
+  document.getElementById('d-desc').textContent=p.desc+' Chaque produit est soigneusement testé par notre équipe avant d\'être proposé à la vente. Qualité garantie.';
+  // Image principale
+  const box=document.getElementById('main-img-box');
+  function setMainImg(src,icon){
+    if(src){
+      box.innerHTML=`<img src="${src}" alt="${p.name}" onerror="this.parentElement.innerHTML='<div class=\\'main-img-placeholder\\'><span class=\\'big-icon\\'>${icon}</span><span class=\\'upload-hint\\'>📂 Ajouter la photo ici</span></div>'">`;
+    }else{
+      box.innerHTML=`<div class='main-img-placeholder'><span class='big-icon'>${icon}</span><span class='upload-hint'>📂 Ajouter la photo ici</span></div>`;
+    }
+  }
+  setMainImg(p.img1,p.icon);
+  // Thumbnails
+  const thumbsRow=document.getElementById('thumbs-row');
+  const imgs=[{src:p.img1,lbl:'Vue 1'},{src:p.img2,lbl:'Vue 2'}];
+  thumbsRow.innerHTML=imgs.map((img,i)=>`
+    <div class="thumb ${i===0?'active':''}" data-src="${img.src}" onclick="selectThumb(this,'${img.src}','${p.icon}')">
+      <img src="${img.src}" alt="${img.lbl}" onerror="this.parentElement.innerHTML='<span class=\\'thumb-ph\\'>${p.icon}</span>'">
+    </div>`).join('');
+  // Stock
+  if(!p.inStock){
+    document.getElementById('d-stock').innerHTML='<span class="stock-dot" style="background:#ff1f4b"></span><span style="font-family:var(--font-cond);font-size:.85rem;color:#ff1f4b">Rupture de stock</span>';
+    document.getElementById('d-avail').textContent='Rupture';document.getElementById('d-avail').style.color='#ff1f4b';
+    document.getElementById('btn-cart').disabled=true;
+  }
+  // Quantité
+  let qty=1;
+  document.getElementById('qty-m').addEventListener('click',()=>{if(qty>1)qty--;document.getElementById('qty-v').textContent=qty;});
+  document.getElementById('qty-p').addEventListener('click',()=>{qty++;document.getElementById('qty-v').textContent=qty;});
+  document.getElementById('btn-cart').addEventListener('click',()=>{for(let i=0;i<qty;i++)GFCart.add(p.id);});
+  document.getElementById('btn-wa').addEventListener('click',()=>GFWhatsApp.openOrder([{...p,qty}],p.price*qty));
+  // Similaires
+  const related=GF_PRODUCTS.filter(r=>r.cat===p.cat&&r.id!==p.id).slice(0,4);
+  const rg=document.getElementById('related-grid');
+  if(rg&&related.length){rg.innerHTML=related.map(r=>buildProductCard(r)).join('');rg.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}
+})();
+function selectThumb(el,src,icon){
+  document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const box=document.getElementById('main-img-box');
+  if(src&&src!=='undefined'){
+    box.innerHTML=`<img src="${src}" alt="Vue produit" onerror="this.parentElement.innerHTML='<div class=\\'main-img-placeholder\\'><span class=\\'big-icon\\'>${icon}</span></div>'">`;
+  }
+}
+</script>
+</body></html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Mon Panier — Gaïndé Force</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<style>
+.cart-page-grid{display:grid;grid-template-columns:1fr 360px;gap:2.5rem;align-items:start}
+.cart-table{background:var(--bg-2);border:1px solid var(--border-subtle);border-radius:var(--r-lg);overflow:hidden}
+.cart-table-head{display:grid;grid-template-columns:3fr 1fr 1.2fr 1fr auto;gap:1rem;padding:1rem 1.5rem;background:var(--bg-3);font-family:var(--font-cond);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3);border-bottom:1px solid var(--border-subtle)}
+.cart-table-row{display:grid;grid-template-columns:3fr 1fr 1.2fr 1fr auto;gap:1rem;padding:1.2rem 1.5rem;align-items:center;border-bottom:1px solid rgba(255,107,53,.06);transition:background var(--t)}
+.cart-table-row:hover{background:rgba(255,107,53,.02)}
+.cart-table-row:last-child{border-bottom:none}
+.ct-product{display:flex;align-items:center;gap:1rem}
+.ct-img{width:68px;height:68px;border-radius:var(--r-sm);overflow:hidden;background:var(--bg-3);border:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ct-img img{width:100%;height:100%;object-fit:cover}
+.ct-img-ph{font-size:2rem;opacity:.5}
+.ct-name{font-family:var(--font-cond);font-size:.92rem;font-weight:700;color:var(--text-1)}
+.ct-cat{font-family:var(--font-cond);font-size:.7rem;color:var(--primary);margin-top:.15rem}
+.ct-price{font-family:var(--font-cond);font-size:.88rem;color:var(--text-3)}
+.ct-qty{display:flex;align-items:center;border:1px solid var(--border-subtle);border-radius:var(--r-sm);overflow:hidden;width:fit-content}
+.ct-qty .cqb{width:32px;height:32px;background:var(--bg-3);border:none;color:var(--text-1);font-size:1rem;cursor:pointer;transition:background var(--t);display:flex;align-items:center;justify-content:center}
+.ct-qty .cqb:hover{background:rgba(255,107,53,.15);color:var(--primary)}
+.ct-qty .cqv{min-width:36px;text-align:center;font-family:var(--font-cond);font-weight:700;font-size:.9rem;background:var(--bg-2);color:var(--text-1);height:32px;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--border-subtle);border-right:1px solid var(--border-subtle)}
+.ct-sub{font-family:var(--font-display);font-size:1.1rem;color:var(--primary)}
+.ct-del button{width:30px;height:30px;border-radius:50%;background:transparent;border:1px solid var(--border-subtle);color:var(--text-3);cursor:pointer;transition:all var(--t);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.ct-del button:hover{border-color:#ff1f4b;color:#ff1f4b}
+/* Summary */
+.summary-card{position:sticky;top:calc(var(--nav-h) + 1.5rem);background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-lg);padding:2rem;overflow:hidden}
+.summary-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--primary),var(--secondary))}
+.summary-title{font-family:var(--font-display);font-size:1.6rem;margin-bottom:1.5rem;letter-spacing:.04em}
+.summary-line{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid rgba(255,107,53,.06);font-family:var(--font-cond);font-size:.88rem}
+.summary-line:last-of-type{border-bottom:none}
+.summary-line .lbl{color:var(--text-3)}.summary-line .val{color:var(--text-1);font-weight:600}
+.summary-total{margin-top:1.2rem;padding-top:1.2rem;border-top:2px solid var(--primary);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.5rem}
+.summary-total .lbl{font-family:var(--font-cond);font-size:.88rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em}
+.summary-total .val{font-family:var(--font-display);font-size:2rem;color:var(--primary)}
+.wa-note{padding:1rem;margin-bottom:1.25rem;background:rgba(37,211,102,.07);border:1px solid rgba(37,211,102,.2);border-radius:var(--r-sm);font-size:.8rem;color:rgba(255,255,255,.7);line-height:1.6}
+.wa-note strong{color:#25d366}
+/* Empty state */
+.cart-page-empty{text-align:center;padding:5rem 2rem;background:var(--bg-2);border:1px solid var(--border-subtle);border-radius:var(--r-lg);display:none}
+.cart-page-empty .ei{font-size:5rem;opacity:.25;margin-bottom:1.5rem}
+/* Responsive */
+@media(max-width:991px){.cart-page-grid{grid-template-columns:1fr}.summary-card{position:static}.cart-table-head{display:none}.cart-table-row{grid-template-columns:1fr auto;gap:.75rem}.ct-price,.ct-qty,.ct-sub{display:none}}
+</style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-brand">GAÏNDÉ <span>FORCE</span></div><div class="loader-bar"><div class="loader-progress"></div></div></div>
+
+<nav class="navbar scrolled"><div class="container">
+  <a href="index.html" class="nav-brand"><span class="brand-name">GAÏNDÉ <span>FORCE</span></span><span class="brand-tagline">Fitness Premium · Sénégal</span></a>
+  <div class="nav-links"><a href="index.html">Accueil</a><a href="boutique.html" class="active">Boutique</a><a href="conseils.html">Conseils</a><a href="portfolio.html">Galerie</a><a href="apropos.html">À Propos</a><a href="contact.html">Contact</a></div>
+  <div class="nav-actions"><div class="cart-icon-wrap"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="cart-count">0</span></div><button class="hamburger"><span></span><span></span><span></span></button></div>
+</div></nav>
+<div id="menu-overlay" class="menu-overlay"></div>
+<div id="mobile-menu" class="mobile-menu"><a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="conseils.html">Conseils</a><a href="portfolio.html">Galerie</a><a href="apropos.html">À Propos</a><a href="contact.html">Contact</a></div>
+<div id="cart-overlay" class="cart-overlay"></div>
+<div id="cart-drawer" class="cart-drawer"><div class="cart-drawer-header"><h3>MON PANIER</h3><button id="cart-close" class="cart-close-btn">✕</button></div><div id="cart-empty" class="cart-empty" style="display:flex"><div class="cart-empty-icon">🛒</div><p style="font-family:var(--font-cond);color:var(--text-3)">Panier vide</p></div><div id="cart-items" class="cart-items"></div><div id="cart-footer" class="cart-drawer-footer" style="display:none"><div class="cart-total-line"><span class="cart-total-label">Total estimé</span><span class="cart-total-amount" id="cart-total-amount">0 FCFA</span></div><button class="btn btn-whatsapp w-100" onclick="GFWhatsApp.orderFromCart()" style="justify-content:center;margin-bottom:.75rem">📱 Commander WhatsApp</button><button class="btn btn-ghost w-100" onclick="GFCart.clear()" style="justify-content:center;font-size:.78rem">Vider le panier</button></div></div>
+
+<div class="page-header">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="breadcrumb-nav"><a href="index.html">Accueil</a><span>/</span><a href="boutique.html">Boutique</a><span>/</span><span>Panier</span></div>
+    <h1 class="section-title">MON <span>PANIER</span></h1>
+  </div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+
+    <!-- Panier vide -->
+    <div class="cart-page-empty" id="cp-empty">
+      <div class="ei">🛒</div>
+      <h2 style="font-family:var(--font-display);font-size:2rem;margin-bottom:.75rem">Votre panier est vide</h2>
+      <p style="color:var(--text-3);font-family:var(--font-cond);margin-bottom:2rem">Ajoutez des produits depuis notre boutique pour commencer votre commande</p>
+      <a href="boutique.html" class="btn btn-primary btn-lg">🛒 Voir la boutique</a>
+    </div>
+
+    <!-- Contenu panier -->
+    <div class="cart-page-grid" id="cp-content">
+      <div>
+        <div class="cart-table">
+          <div class="cart-table-head">
+            <span>Produit</span><span>Prix</span><span>Quantité</span><span>Sous-total</span><span></span>
+          </div>
+          <div id="cp-rows"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;flex-wrap:wrap;gap:1rem">
+          <a href="boutique.html" class="btn btn-ghost">← Continuer mes achats</a>
+          <button class="btn btn-ghost" onclick="cpClear()" style="color:#ff1f4b;border-color:rgba(255,31,75,.3)">🗑 Vider le panier</button>
+        </div>
+      </div>
+
+      <!-- Récapitulatif -->
+      <div class="summary-card">
+        <div class="summary-title">RÉCAPITULATIF</div>
+        <div id="cp-summary-lines"></div>
+        <div class="summary-total">
+          <span class="lbl">Total estimé</span>
+          <span class="val" id="cp-total">0 FCFA</span>
+        </div>
+        <div class="wa-note">
+          <strong>💬 Commande via WhatsApp</strong><br>
+          Vous serez redirigé vers WhatsApp avec votre commande pré-remplie. Notre équipe confirme disponibilité et livraison directement avec vous.
+        </div>
+        <button class="btn btn-whatsapp btn-lg w-100" onclick="GFWhatsApp.orderFromCart()" style="justify-content:center;margin-bottom:.75rem">
+          📱 Commander via WhatsApp
+        </button>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.75rem">
+          <div style="text-align:center;font-family:var(--font-cond);font-size:.72rem;color:var(--text-3)">🚚 Livraison rapide</div>
+          <div style="text-align:center;font-family:var(--font-cond);font-size:.72rem;color:var(--text-3)">🔒 Paiement sûr</div>
+          <div style="text-align:center;font-family:var(--font-cond);font-size:.72rem;color:var(--text-3)">🔄 Retour 7j</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Suggestions -->
+    <div style="margin-top:5rem" class="reveal">
+      <div class="section-header"><div class="section-subtitle">Complétez votre commande</div><h2 class="section-title">VOUS AIMEREZ <span>AUSSI</span></h2></div>
+      <div class="product-grid" id="cp-suggest"></div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><div class="brand-name">GAÏNDÉ <span>FORCE</span></div><p class="footer-desc">Équipements fitness premium au Sénégal.</p><div class="footer-social"><a href="#" class="footer-social-btn">🎵</a><a href="#" class="footer-social-btn">📸</a><a href="#" class="footer-social-btn">👥</a><a href="https://wa.me/221XXXXXXXXX" class="footer-social-btn">💬</a></div></div><div><div class="footer-col-title">Navigation</div><div class="footer-links"><a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="conseils.html">Conseils</a><a href="contact.html">Contact</a></div></div><div><div class="footer-col-title">Produits</div><div class="footer-links"><a href="boutique.html?cat=halteres">Haltères</a><a href="boutique.html?cat=barres">Barres</a><a href="boutique.html?cat=accessoires">Accessoires</a><a href="boutique.html?cat=packs">Packs</a></div></div><div><div class="footer-col-title">Contact</div><div class="footer-contact-item">📱 +221 XX XXX XX XX</div><div class="footer-contact-item">📍 Dakar, Sénégal</div><button class="btn btn-whatsapp w-100" style="margin-top:1rem;justify-content:center" onclick="window.open('https://wa.me/221XXXXXXXXX','_blank')">📱 WhatsApp</button></div></div><div class="footer-bottom"><p class="footer-copyright">© 2024 Gaïndé Force.</p><p class="footer-copyright" style="color:var(--primary)">🦁 Forged in Dakar</p></div></div></footer>
+<a href="https://wa.me/221XXXXXXXXX" target="_blank" class="fab-whatsapp"><svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.049.536 3.965 1.475 5.634L0 24l6.583-1.455A11.927 11.927 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.848 0-3.583-.502-5.073-1.382l-.361-.215-3.763.83.862-3.659-.236-.374A9.808 9.808 0 012.182 12C2.182 6.477 6.477 2.182 12 2.182S21.818 6.477 21.818 12 17.523 21.818 12 21.818z"/></svg></a>
+
+<script src="assets/js/products.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/whatsapp.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+function renderPageCart(){
+  const items=GFCart.getItems();
+  const empty=document.getElementById('cp-empty');
+  const content=document.getElementById('cp-content');
+  const rows=document.getElementById('cp-rows');
+  const sumLines=document.getElementById('cp-summary-lines');
+  const tot=document.getElementById('cp-total');
+  if(items.length===0){empty.style.display='block';content.style.display='none';return;}
+  empty.style.display='none';content.style.display='grid';
+  rows.innerHTML=items.map(it=>`
+    <div class="cart-table-row">
+      <div class="ct-product">
+        <div class="ct-img">
+          <img src="${it.img1}" alt="${it.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <span class="ct-img-ph" style="display:none">${it.icon}</span>
+        </div>
+        <div>
+          <div class="ct-name">${it.name}</div>
+          <div class="ct-cat">${getCatLabel(it.cat)}</div>
+          <div style="font-family:var(--font-cond);font-size:.72rem;color:var(--text-3);margin-top:.1rem">Réf: ${it.id}</div>
+        </div>
+      </div>
+      <div class="ct-price">${formatPrice(it.price)}</div>
+      <div class="ct-qty">
+        <button class="cqb" onclick="cpUpdate('${it.id}',${it.qty-1})">−</button>
+        <div class="cqv">${it.qty}</div>
+        <button class="cqb" onclick="cpUpdate('${it.id}',${it.qty+1})">+</button>
+      </div>
+      <div class="ct-sub">${formatPrice(it.price*it.qty)}</div>
+      <div class="ct-del"><button onclick="cpRemove('${it.id}')">✕</button></div>
+    </div>`).join('');
+  const total=GFCart.getTotal();
+  sumLines.innerHTML=items.map(it=>`
+    <div class="summary-line">
+      <span class="lbl">${it.name} ×${it.qty}</span>
+      <span class="val">${formatPrice(it.price*it.qty)}</span>
+    </div>`).join('')+`
+    <div class="summary-line">
+      <span class="lbl">Livraison</span>
+      <span class="val" style="color:var(--primary)">À négocier WhatsApp</span>
+    </div>`;
+  tot.textContent=formatPrice(total);
+}
+function cpUpdate(id,qty){GFCart.setQty(id,qty);renderPageCart();}
+function cpRemove(id){GFCart.remove(id);renderPageCart();}
+function cpClear(){if(confirm('Vider le panier ?')){GFCart.clear();renderPageCart();}}
+document.addEventListener('DOMContentLoaded',()=>{
+  renderPageCart();
+  const sg=document.getElementById('cp-suggest');
+  const ids=GFCart.getItems().map(i=>i.id);
+  const sugg=GF_PRODUCTS.filter(p=>!ids.includes(p.id)&&p.featured).slice(0,4);
+  if(sg&&sugg.length){sg.innerHTML=sugg.map(p=>buildProductCard(p)).join('');sg.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}
+});
+</script>
+</body></html>

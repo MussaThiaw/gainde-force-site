@@ -1,0 +1,98 @@
+╔══════════════════════════════════════════════════════════════╗
+║         GUIDE D'AJOUT DE PHOTOS — GAÏNDÉ FORCE v2          ║
+╚══════════════════════════════════════════════════════════════╝
+
+COMMENT AJOUTER VOS VRAIES PHOTOS PRODUITS
+==========================================
+
+Chaque produit supporte 2 photos :
+  - Photo 1 : vue principale (affichée sur la carte)
+  - Photo 2 : vue secondaire (visible au hover/survol de la souris)
+
+ÉTAPE 1 : Préparez vos photos
+------------------------------
+• Format recommandé : JPG ou WebP
+• Taille : minimum 800×800 pixels (carré)
+• Qualité : bonne luminosité, fond neutre ou blanc
+
+ÉTAPE 2 : Déposez les photos dans les bons dossiers
+----------------------------------------------------
+
+HALTÈRES → products/halteres/
+  haltere-5kg-1.jpg       (Haltères 5kg — vue principale)
+  haltere-5kg-2.jpg       (Haltères 5kg — vue hover)
+  haltere-10kg-1.jpg      (Haltères 10kg — vue principale)
+  haltere-10kg-2.jpg      (Haltères 10kg — vue hover)
+  haltere-12kg-1.jpg      (Haltères 12kg — vue principale)
+  haltere-12kg-2.jpg      (Haltères 12kg — vue hover)
+  haltere-15kg-hex-1.jpg  (Haltères Hexagonaux 15kg — vue principale)
+  haltere-15kg-hex-2.jpg  (Haltères Hexagonaux 15kg — vue hover)
+  haltere-8kg-caout-1.jpg (Haltères Caoutchouc 8kg — vue principale)
+  haltere-8kg-caout-2.jpg (Haltères Caoutchouc 8kg — vue hover)
+  haltere-adjustable-1.jpg(Haltères Ajustables — vue principale)
+  haltere-adjustable-2.jpg(Haltères Ajustables — vue hover)
+
+BARRES → products/barres/
+  barre-olympique-1.jpg   (Barre Olympique 20kg — vue principale)
+  barre-olympique-2.jpg   (Barre Olympique 20kg — vue hover)
+  barre-traction-1.jpg    (Barre Multifonctions — vue principale)
+  barre-traction-2.jpg    (Barre Multifonctions — vue hover)
+  barre-ez-curl-1.jpg     (Barre EZ Curl — vue principale)
+  barre-ez-curl-2.jpg     (Barre EZ Curl — vue hover)
+  barre-hex-1.jpg         (Barre Hex/Trap — vue principale)
+  barre-hex-2.jpg         (Barre Hex/Trap — vue hover)
+  disques-fonte-1.jpg     (Disques Fonte — vue principale)
+  disques-fonte-2.jpg     (Disques Fonte — vue hover)
+
+ACCESSOIRES → products/accessoires/
+  gants-pro-1.jpg         (Gants Musculation — vue principale)
+  gants-pro-2.jpg         (Gants Musculation — vue hover)
+  tapis-sport-1.jpg       (Tapis de Sport — vue principale)
+  tapis-sport-2.jpg       (Tapis de Sport — vue hover)
+  corde-sauter-1.jpg      (Corde à Sauter — vue principale)
+  corde-sauter-2.jpg      (Corde à Sauter — vue hover)
+  bandes-resistance-1.jpg (Bandes Résistance — vue principale)
+  bandes-resistance-2.jpg (Bandes Résistance — vue hover)
+  ceinture-lombaire-1.jpg (Ceinture Lombaire — vue principale)
+  ceinture-lombaire-2.jpg (Ceinture Lombaire — vue hover)
+  straps-1.jpg            (Straps de Poignet — vue principale)
+  straps-2.jpg            (Straps de Poignet — vue hover)
+
+PACKS → products/packs/
+  pack-debutant-1.jpg     (Pack Débutant — vue principale)
+  pack-debutant-2.jpg     (Pack Débutant — vue hover)
+  pack-home-gym-1.jpg     (Pack Home Gym — vue principale)
+  pack-home-gym-2.jpg     (Pack Home Gym — vue hover)
+  pack-pro-1.jpg          (Pack Pro — vue principale)
+  pack-pro-2.jpg          (Pack Pro — vue hover)
+  pack-cardio-1.jpg       (Pack Cardio — vue principale)
+  pack-cardio-2.jpg       (Pack Cardio — vue hover)
+
+PHOTO FONDATEUR → owner/
+  fondateur.jpg           (Photo du fondateur — format portrait 3:4)
+
+GALERIE PORTFOLIO → portfolio/
+  galerie-1.jpg à galerie-9.jpg (Photos lifestyle, séances, produits)
+
+TRANSFORMATIONS → testimonials/
+  transform-1-avant.jpg   (Client 1 — photo avant)
+  transform-1-apres.jpg   (Client 1 — photo après)
+
+BANNIÈRES CATÉGORIES → banners/ (optionnel)
+  cat-halteres.jpg
+  cat-barres.jpg
+  cat-accessoires.jpg
+  cat-packs.jpg
+
+ÉTAPE 3 : Tester
+----------------
+• Ouvrez index.html dans votre navigateur
+• Les photos doivent s'afficher sur les cartes produits
+• Passez la souris sur une carte → la 2ème photo s'affiche
+
+IMPORTANT
+---------
+• Si une photo est absente : le site affiche un placeholder élégant
+• Le nom du fichier doit être EXACT (respectez majuscules/minuscules)
+• Pas d'espace dans les noms de fichiers (utilisez des tirets -)
+

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Galerie & Transformations — Gaïndé Force</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/animations.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<style>
+/* ── Masonry Gallery ── */
+.masonry{columns:3;gap:1rem}
+.masonry-item{break-inside:avoid;margin-bottom:1rem;border-radius:var(--r-md);overflow:hidden;position:relative;cursor:pointer;display:block}
+.masonry-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+.masonry-item:hover img{transform:scale(1.05)}
+.masonry-item-ph{background:var(--bg-3);border:1px solid var(--border-subtle);border-radius:var(--r-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;padding:2rem;text-align:center;cursor:pointer;transition:all var(--t)}
+.masonry-item-ph:hover{border-color:var(--primary);box-shadow:var(--shadow-glow)}
+.masonry-item-ph .ph-big{font-size:3rem;opacity:.4}
+.masonry-item-ph .ph-lbl{font-family:var(--font-cond);font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3)}
+.masonry-item-ph .ph-hint{font-family:var(--font-cond);font-size:.65rem;color:var(--primary);letter-spacing:.1em;text-transform:uppercase;background:rgba(255,107,53,.1);border:1px dashed var(--primary);padding:.2rem .55rem;border-radius:var(--r-full)}
+.masonry-overlay{position:absolute;inset:0;background:var(--grad-overlay);opacity:0;transition:opacity var(--t);display:flex;align-items:flex-end;padding:1rem}
+.masonry-item:hover .masonry-overlay{opacity:1}
+.masonry-caption{font-family:var(--font-cond);font-size:.82rem;font-weight:700;letter-spacing:.08em;color:#fff}
+/* ── Transformation Cards ── */
+.transform-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.transform-card{background:var(--bg-2);border:1px solid var(--border-subtle);border-radius:var(--r-lg);overflow:hidden;transition:all var(--t)}
+.transform-card:hover{border-color:var(--border);transform:translateY(-4px);box-shadow:var(--shadow-glow)}
+.transform-imgs{display:grid;grid-template-columns:1fr 1fr;height:200px}
+.t-before,.t-after{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.t-before{background:var(--bg-3)}.t-after{background:linear-gradient(135deg,rgba(255,107,53,.1),rgba(255,171,0,.05))}
+.t-before img,.t-after img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.t-label{position:absolute;top:.5rem;left:50%;transform:translateX(-50%);font-family:var(--font-cond);font-size:.62rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.18rem .5rem;border-radius:var(--r-full);z-index:1;white-space:nowrap}
+.t-before .t-label{background:rgba(255,255,255,.12);color:var(--text-2)}
+.t-after .t-label{background:var(--grad-primary);color:#fff}
+.t-ph{font-size:3rem;opacity:.3;position:relative;z-index:1}
+.transform-body{padding:1.25rem}
+.transform-name{font-family:var(--font-cond);font-size:.95rem;font-weight:700;color:var(--text-1)}
+.transform-stat{font-family:var(--font-cond);font-size:.82rem;color:var(--primary);margin-top:.2rem}
+.transform-quote{font-size:.82rem;color:var(--text-3);margin-top:.5rem;font-style:italic;line-height:1.6}
+/* ── Lightbox ── */
+.lightbox{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.lightbox.open{display:flex}
+.lightbox-inner{position:relative;max-width:90vw;max-height:90vh}
+.lightbox-inner img{max-width:100%;max-height:90vh;border-radius:var(--r-md);object-fit:contain}
+.lightbox-close{position:absolute;top:-2rem;right:-2rem;width:36px;height:36px;border-radius:50%;background:var(--bg-3);border:1px solid var(--border);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all var(--t)}
+.lightbox-close:hover{border-color:var(--primary);color:var(--primary)}
+@media(max-width:767px){.masonry{columns:2}.transform-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.masonry{columns:1}}
+</style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-brand">GAÏNDÉ <span>FORCE</span></div><div class="loader-bar"><div class="loader-progress"></div></div></div>
+<nav class="navbar scrolled"><div class="container">
+  <a href="index.html" class="nav-brand"><span class="brand-name">GAÏNDÉ <span>FORCE</span></span><span class="brand-tagline">Fitness Premium · Sénégal</span></a>
+  <div class="nav-links"><a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="conseils.html">Conseils</a><a href="portfolio.html" class="active">Galerie</a><a href="apropos.html">À Propos</a><a href="contact.html">Contact</a></div>
+  <div class="nav-actions"><div class="cart-icon-wrap"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="cart-count">0</span></div><button class="hamburger"><span></span><span></span><span></span></button></div>
+</div></nav>
+<div id="menu-overlay" class="menu-overlay"></div>
+<div id="mobile-menu" class="mobile-menu"><a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="conseils.html">Conseils</a><a href="portfolio.html">Galerie</a><a href="apropos.html">À Propos</a><a href="contact.html">Contact</a></div>
+<div id="cart-overlay" class="cart-overlay"></div>
+<div id="cart-drawer" class="cart-drawer"><div class="cart-drawer-header"><h3>MON PANIER</h3><button id="cart-close" class="cart-close-btn">✕</button></div><div id="cart-empty" class="cart-empty" style="display:flex"><div class="cart-empty-icon">🛒</div><p style="font-family:var(--font-cond);color:var(--text-3)">Panier vide</p></div><div id="cart-items" class="cart-items"></div><div id="cart-footer" class="cart-drawer-footer" style="display:none"><div class="cart-total-line"><span class="cart-total-label">Total</span><span class="cart-total-amount" id="cart-total-amount">0 FCFA</span></div><button class="btn btn-whatsapp w-100" onclick="GFWhatsApp.orderFromCart()" style="justify-content:center">📱 Commander WhatsApp</button></div></div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+</div>
+
+<div class="page-header">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="breadcrumb-nav"><a href="index.html">Accueil</a><span>/</span><span>Galerie</span></div>
+    <h1 class="section-title">GALERIE & <span>TRANSFORMATIONS</span></h1>
+    <p class="lead" style="margin-top:.75rem">La communauté Gaïndé Force en action</p>
+  </div>
+</div>
+
+<!-- Transformations -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-subtitle">Résultats authentiques</div>
+      <h2 class="section-title">TRANSFORMATIONS <span>RÉELLES</span></h2>
+      <div class="divider divider-center" style="margin:1rem auto 1.5rem"></div>
+      <p class="lead">Des résultats obtenus avec nos équipements</p>
+    </div>
+    <div class="transform-grid stagger">
+      <div class="transform-card">
+        <div class="transform-imgs">
+          <div class="t-before">
+            <span class="t-label">Avant</span>
+            <img src="assets/images/testimonials/transform-1-avant.jpg" alt="Avant" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <span class="t-ph" style="display:none">😐</span>
+          </div>
+          <div class="t-after">
+            <span class="t-label">Après</span>
+            <img src="assets/images/testimonials/transform-1-apres.jpg" alt="Après" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <span class="t-ph" style="display:none">💪</span>
+          </div>
+        </div>
+        <div class="transform-body">
+          <div class="transform-name">Moussa B., 28 ans</div>
+          <div class="transform-stat">−8kg en 3 mois · Pack Débutant Gaïndé Force</div>
+          <div class="transform-quote">"Je n'aurais jamais cru transformer mon corps chez moi. Les haltères Gaïndé Force ont changé ma vie !"</div>
+        </div>
+      </div>
+      <div class="transform-card">
+        <div class="transform-imgs">
+          <div class="t-before"><span class="t-label">Avant</span><span class="t-ph">😐</span></div>
+          <div class="t-after"><span class="t-label">Après</span><span class="t-ph">🔥</span></div>
+        </div>
+        <div class="transform-body">
+          <div class="transform-name">Aïssatou N., 32 ans</div>
+          <div class="transform-stat">+5kg de muscle · 6 mois · Pack Home Gym</div>
+          <div class="transform-quote">"Le pack intermédiaire est parfait. Je m'entraîne chaque matin avant le travail. Résultats spectaculaires !"</div>
+        </div>
+      </div>
+      <div class="transform-card">
+        <div class="transform-imgs">
+          <div class="t-before"><span class="t-label">Avant</span><span class="t-ph">😐</span></div>
+          <div class="t-after"><span class="t-label">Après</span><span class="t-ph">⚡</span></div>
+        </div>
+        <div class="transform-body">
+          <div class="transform-name">Ibrahima S., 24 ans</div>
+          <div class="transform-stat">−12kg · Compétition · Pack Pro</div>
+          <div class="transform-quote">"Qualité professionnelle à prix accessible. J'ai enfin pu m'équiper sérieusement grâce à Gaïndé Force."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Galerie Masonry -->
+
+
+<!-- Produits mis en avant -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-subtitle">Nos équipements stars</div>
+      <h2 class="section-title">PRODUITS <span>EN VUE</span></h2>
+    </div>
+    <div class="product-grid" id="showcase-grid"></div>
+    <div style="text-align:center;margin-top:2.5rem" class="reveal">
+      <a href="boutique.html" class="btn btn-outline btn-lg">Voir tous les produits →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA communauté -->
+<section class="section-pad-sm" style="background:var(--bg-2);text-align:center;border-top:1px solid var(--border-subtle)">
+  <div class="container reveal">
+    <div style="font-size:3rem;margin-bottom:1rem">🦁</div>
+    <h2 class="section-title" style="margin-bottom:1rem">REJOIGNEZ LA <span>COMMUNAUTÉ</span></h2>
+    <p style="color:var(--text-3);font-family:var(--font-cond);margin-bottom:2rem;max-width:480px;margin-left:auto;margin-right:auto">Partagez vos transformations ! Taguez-nous sur les réseaux — vos résultats inspirent la communauté.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="#" class="btn btn-ghost">📸 @gainde_force</a>
+      <a href="#" class="btn btn-ghost">🎵 @gainde.force</a>
+      <button class="btn btn-whatsapp" onclick="window.open('https://wa.me/221775097828','_blank')">💬 WhatsApp Communauté</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><div class="brand-name">GAÏNDÉ <span>FORCE</span></div><p class="footer-desc">Équipements fitness premium au Sénégal.</p><div class="footer-social"><a href="#" class="footer-social-btn">🎵</a><a href="#" class="footer-social-btn">📸</a><a href="#" class="footer-social-btn">👥</a><a href="https://wa.me/221775097828" class="footer-social-btn">💬</a></div></div><div><div class="footer-col-title">Navigation</div><div class="footer-links"><a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="conseils.html">Conseils</a><a href="contact.html">Contact</a></div></div><div><div class="footer-col-title">Produits</div><div class="footer-links"><a href="boutique.html?cat=halteres">Haltères</a><a href="boutique.html?cat=barres">Barres</a><a href="boutique.html?cat=accessoires">Accessoires</a><a href="boutique.html?cat=packs">Packs</a></div></div><div><div class="footer-col-title">Contact</div><div class="footer-contact-item">📱 +221 77 509 78 28</div><div class="footer-contact-item">📍 Dakar, Sénégal</div><button class="btn btn-whatsapp w-100" style="margin-top:1rem;justify-content:center" onclick="window.open('https://wa.me/221775097828','_blank')">📱 WhatsApp</button></div></div><div class="footer-bottom"><p class="footer-copyright">© 2025 Gaïndé Force.</p><p class="footer-copyright" style="color:var(--primary)">🦁 Forged in Dakar</p></div></div></footer>
+<a href="https://wa.me/221775097828" target="_blank" class="fab-whatsapp"><svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.049.536 3.965 1.475 5.634L0 24l6.583-1.455A11.927 11.927 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.848 0-3.583-.502-5.073-1.382l-.361-.215-3.763.83.862-3.659-.236-.374A9.808 9.808 0 012.182 12C2.182 6.477 6.477 2.182 12 2.182S21.818 6.477 21.818 12 17.523 21.818 12 21.818z"/></svg></a>
+<script src="assets/js/products.js"></script><script src="assets/js/cart.js"></script><script src="assets/js/whatsapp.js"></script><script src="assets/js/main.js"></script>
+<script>
+function openLightbox(src){const lb=document.getElementById('lightbox');const img=document.getElementById('lightbox-img');img.src=src;lb.classList.add('open');document.body.style.overflow='hidden';}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+document.addEventListener('DOMContentLoaded',()=>{
+  const g=document.getElementById('showcase-grid');
+  if(g){const picks=[GF_PRODUCTS[1],GF_PRODUCTS[6],GF_PRODUCTS[11],GF_PRODUCTS[17]];g.innerHTML=picks.map(p=>buildProductCard(p)).join('');g.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}
+});
+</script>
+</body></html>
